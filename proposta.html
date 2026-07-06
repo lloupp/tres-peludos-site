@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Três Peludos · Proposta de Website</title>
+<style>
+  :root{
+    --bg:#0f1117; --panel:#1a1f2e; --panel2:#171b26; --border:#2d3748;
+    --text:#f1f5f9; --muted:#94a3b8; --muted2:#64748b;
+    --orange:#f97316; --amber:#f59e0b; --green:#22c55e; --blue:#3b82f6; --purple:#a78bfa;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 120px}
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(15,17,23,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+  .brand .paw{font-size:22px}
+  .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700}
+  .badge.green{background:rgba(34,197,94,.15);color:var(--green)}
+  .badge.orange{background:rgba(249,115,22,.15);color:var(--orange)}
+  .badge.blue{background:rgba(59,130,246,.15);color:var(--blue)}
+  .badge.purple{background:rgba(167,139,250,.15);color:var(--purple)}
+
+  .hero{padding:48px 0 32px;text-align:center}
+  .hero .kicker{color:var(--orange);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+  .hero h1{font-size:34px;margin:12px 0 14px;letter-spacing:-.02em}
+  .hero p{color:var(--muted);max-width:680px;margin:0 auto;font-size:15px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:none;
+    padding:12px 22px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;margin-top:18px}
+  .btn:hover{background:#ea6710}
+
+  section{padding:40px 0;border-top:1px solid var(--border)}
+  section:first-of-type{border-top:none}
+  .section-head{margin-bottom:24px}
+  .section-head .eyebrow{color:var(--purple);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+  .section-head h2{font-size:24px;margin:6px 0}
+  .section-head p{color:var(--muted);font-size:14px;max-width:680px}
+
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:820px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+
+  .service-card{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+  .service-card .icon{font-size:32px;margin-bottom:8px}
+  .service-card h3{margin:0 0 4px;font-size:15px;font-weight:700}
+  .service-card p{margin:0;color:var(--muted);font-size:13px}
+  .service-card .price{color:var(--green);font-weight:700;margin-top:8px;font-size:14px}
+
+  ul.clean{list-style:none;margin:0;padding:0}
+  ul.clean li{padding:10px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;font-size:14px}
+  ul.clean li:last-child{border-bottom:none}
+  ul.clean li .ic{flex:none}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:0 10px 10px}
+  td{padding:12px 10px;border-top:1px solid var(--border)}
+  tr:hover td{background:rgba(255,255,255,.02)}
+
+  .mockup-frame{background:#1e293b;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+  .mockup-bar{background:#334155;padding:8px 14px;display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1}
+  .mockup-bar .dots{display:flex;gap:6px}
+  .mockup-bar .dots span{width:10px;height:10px;border-radius:50%
+    }
+  .mockup-bar .dots span:nth-child(1){background:#ef4444}
+  .mockup-bar .dots span:nth-child(2){background:#f59e0b}
+  .mockup-bar .dots span:nth-child(3){background:#22c55e}
+  .mockup-bar .url{flex:1;text-align:center;color:#64748b;font-family:monospace}
+  .mockup-content{padding:0}
+
+  kbd{background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-family:monospace;font-size:12px}
+
+  /* mock site style */
+  .site-hero{background:linear-gradient(135deg,#1a1f2e,#0f172a);padding:40px 28px;text-align:center}
+  .site-hero .logo{font-size:28px;font-weight:800;margin-bottom:6px}
+  .site-hero .logo .accent{color:var(--orange)}
+  .site-hero .tag{color:var(--amber);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .site-hero h2{font-size:22px;margin:14px 0 6px}
+  .site-hero p{color:var(--muted);font-size:13px;max-width:420px;margin:0 auto 16px}
+  .site-nav{background:var(--panel);padding:10px 18px;display:flex;gap:18px;justify-content:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:12px;font-weight:600}
+  .site-nav a{color:var(--muted);text-decoration:none}
+  .site-nav a:hover{color:var(--text)}
+  .site-body{padding:24px 18px}
+  .site-services{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+  @media(max-width:520px){.site-services{grid-template-columns:1fr}}
+  .site-svc{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+  .site-svc .e{font-size:24px;margin-bottom:4px}
+  .site-svc h4{margin:0 0 2px;font-size:13px}
+  .site-svc span{font-size:11px;color:var(--muted)}
+  .site-cta{background:var(--orange);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}
+  .site-cta:hover{background:#ea6710}
+  .site-footer{background:var(--panel);padding:14px 18px;border-top:1px solid var(--border);font-size:11px;color:var(--muted2);text-align:center}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="paw">🐾</span> Proposta · Três Peludos</div>
+  <div>
+    <span class="badge green">Site + Agendamento Online</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Proposta de Website · Pet Shop & Creche Canina</div>
+    <h1>Site profissional para a <span style="color:var(--orange)">Três Peludos</span></h1>
+    <p>A Três Peludos já é referência em Porto Alegre com 11 mil seguidores no Instagram. Um site profissional amplia o alcance, facilita agendamentos de banho/tosa e atrai novos clientes para creche e hotel.</p>
+    <div><button class="btn" onclick="document.getElementById('s-mockup').scrollIntoView({behavior:'smooth'})">Ver mockup do site ↓</button></div>
+  </div>
+
+  <!-- PERFIL DA EMPRESA -->
+  <section id="s-perfil">
+    <div class="section-head">
+      <div class="eyebrow">Diagnóstico atual</div>
+      <h2>Perfil da Três Peludos hoje</h2>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h3 style="margin:0 0 14px;font-size:16px">📍 Empresa</h3>
+        <table>
+          <tr><td>Razão social</td><td>TRES PELUDOS BANHO E TOSA LTDA</td></tr>
+          <tr><td>CNPJ</td><td>45.224.481/0001-57</td></tr>
+          <tr><td>Endereço</td><td>Av. Wenceslau Escobar, 3229 — Tristeza</td></tr>
+          <tr><td>CEP</td><td>91.920-455 · Porto Alegre/RS</td></tr>
+          <tr><td>Telefone</td><td>(51) 99941-2850</td></tr>
+          <tr><td>e-mail</td><td>mauren.maester3@gmail.com</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 14px;font-size:16px">📱 Presença digital</h3>
+        <table>
+          <tr><td>Instagram</td><td>@trespeludos_ — <strong>11K seguidores</strong></td></tr>
+          <tr><td>Facebook</td><td>facebook.com/trespeludos</td></tr>
+          <tr><td>Site próprio</td><td><span class="badge orange">Nenhum</span></td></tr>
+          <tr><td>Google Meu Negócio</td><td>Parcial (Bendito Guia)</td></tr>
+          <tr><td>Listas / Diretórios</td><td>3+ portais</td></tr>
+        </table>
+        <p style="margin-top:14px;font-size:13px;color:var(--muted)">
+          <strong>Oportunidade:</strong> Empresa bem avaliada e com forte presença social, mas <strong>sem site próprio</strong> — perdendo clientes que buscam no Google antes de decidir.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS DETECTADOS -->
+  <section id="s-servicos">
+    <div class="section-head">
+      <div class="eyebrow">Serviços identificados</div>
+      <h2>Serviços que o site deve destacar</h2>
+      <p>5 pilares de receita identificados pelo Instagram e diretórios.</p>
+    </div>
+    <div class="grid4">
+      <div class="service-card"><div class="icon">🛁</div><h3>Banho e Tosa</h3><p>Higiene e embelezamento (CNAE principal)</p></div>
+      <div class="service-card"><div class="icon">🐕</div><h3>Creche Canina</h3><p>Atividades físicas e sociabilização</p></div>
+      <div class="service-card"><div class="icon">🏨</div><h3>Hotel</h3><p>Hospedagem para cães (viagens do dono)</p></div>
+      <div class="service-card"><div class="icon">🚐</div><h3>Transporte</h3><p>Busca e entrega do pet em casa</p></div>
+    </div>
+    <div style="margin-top:14px"><div class="service-card" style="text-align:left;display:flex;gap:14px;align-items:center">
+      <div style="font-size:32px">🏠</div>
+      <div><div style="font-weight:700;font-size:15px">Pet Shop</div><div style="color:var(--muted);font-size:13px">Produtos e acessórios para cães (diversificação)</div></div>
+    </div></div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section id="s-dif">
+    <div class="section-head">
+      <div class="eyebrow">Diferenciais competitivos</div>
+      <h2>O que torna a Três Peludos única</h2>
+    </div>
+    <div class="grid3">
+      <div class="panel">
+        <h3 style="margin:0 0 10px;font-size:15px">🏅 Nº1 em atividades físicas</h3>
+        <p style="margin:0;color:var(--muted);font-size:13px">Posicionamento de liderança em exercícios para cães — esteira, caminhada guiada e brincadeiras.</p>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 10px;font-size:15px">📐 Área coberta 90m²</h3>
+        <p style="margin:0;color:var(--muted);font-size:13px">Infraestrutura para dias de chuva, com ampliação da sala de esteiras (8 esteiras).</p>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 10px;font-size:15px">🚕 Transporte porta a porta</h3>
+        <p style="margin:0;color:var(--muted);font-size:13px">Facilidade única: busca e entrega o cão em casa. Poucos concorrentes oferecem.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOCKUP DO SITE -->
+  <section id="s-mockup">
+    <div class="section-head">
+      <div class="eyebrow">Prévia visual</div>
+      <h2>Mockup do site proposto</h2>
+      <p>Layout claro, focado em conversão: o cliente vê serviços, preços e agenda em segundos.</p>
+    </div>
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url">trespeludos.com.br</div>
+        <div style="width:60px"></div>
+      </div>
+      <div class="mockup-content">
+        <div class="site-hero">
+          <div class="logo">Três <span class="accent">Peludos</span> 🐾</div>
+          <div class="tag">Nº 1 em atividades físicas para cães · Porto Alegre</div>
+          <h2>Seu cão feliz, saudável e cuidado com carinho</h2>
+          <p>Creche, hotel, banho & tosa, transporte e pet shop — tudo em um só lugar na Tristeza.</p>
+          <div><button class="site-cta">Agendar agora →</button></div>
+        </div>
+        <div class="site-nav">
+          <a href="#">Início</a>
+          <a href="#">Creche</a>
+          <a href="#">Hotel</a>
+          <a href="#">Banho & Tosa</a>
+          <a href="#">Transporte</a>
+          <a href="#">Preços</a>
+          <a href="#">Contato</a>
+        </div>
+        <div class="site-body">
+          <div class="site-services">
+            <div class="site-svc"><div class="e">🛁</div><h4>Banho & Tosa</h4><span>a partir de R$ 60</span></div>
+            <div class="site-svc"><div class="e">🐕</div><h4>Creche Diária</h4><span>a partir de R$ 70</span></div>
+            <div class="site-svc"><div class="e">🏨</div><h4>Hotel / Diária</h4><span>a partir de R$ 65</span></div>
+            <div class="site-svc"><div class="e">🚐</div><h4>Transporte</h4><span>a partir de R$ 25</span></div>
+            <div class="site-svc"><div class="e">🏠</div><h4>Pet Shop</h4><span>rações e acessórios</span></div>
+            <div class="site-svc"><div class="e">📸</div><h4>Galeria</h4><span>felinos felizes</span></div>
+          </div>
+          <div style="text-align:center;margin-top:14px">
+            <button class="site-cta">Reservar estadia · WhatsApp</button>
+          </div>
+        </div>
+        <div class="site-footer">
+          Av. Wenceslau Escobar, 3229 — Tristeza, Porto Alegre/RS · (51) 99941-2850 · trespeludos.com.br
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNCIONALIDADES -->
+  <section id="s-func">
+    <div class="section-head">
+      <div class="eyebrow">Funcionalidades</div>
+      <h2>O que o site vai ter</h2>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h3 style="margin:0 0 12px;font-size:16px">⭐ Essencial</h3>
+        <ul class="clean">
+          <li><span class="ic">✅</span> Páginas de cada serviço (creche, hotel, banho/tosa, transporte)</li>
+          <li><span class="ic">✅</span> Galeria de fotos + integração com Instagram</li>
+          <li><span class="ic">✅</span> Tabela de preços clara</li>
+          <li><span class="ic">✅</span> Botão WhatsApp em todas as páginas</li>
+          <li><span class="ic">✅</span> SEO local (aparecer no Google "creche canina POA")</li>
+          <li><span class="ic">✅</span> Mapa de localização + horários</li>
+          <li><span class="ic">✅</span> Responsivo (celular/tablet/desktop)</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 12px;font-size:16px">🚀 Diferenciais (up-sell)</h3>
+        <ul class="clean">
+          <li><span class="ic">📅</span> <strong>Agenda online</strong> — cliente reserva sozinho</li>
+          <li><span class="ic">💳</span> Pagamento online (débito/PIX/parcelado)</li>
+          <li><span class="ic">📧</span> Captura de e-mail + newsletter de promoções</li>
+          <li><span class="ic">⭐</span> Seção de avaliações de clientes (prova social)</li>
+          <li><span class="ic">🐾</span> Blog (cuidados, dicas) — SEO de longo prazo</li>
+          <li><span class="ic">📱</span> PWA — clientes instalam como app</li>
+          <li><span class="ic">📊</span> Analytics + pixel Facebook/Instagram</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACOTES -->
+  <section id="s-pacotes">
+    <div class="section-head">
+      <div class="eyebrow">Investimento</div>
+      <h2>Planos sugeridos</h2>
+      <p>3 níveis de investimento, conforme o objetivo da loja.</p>
+    </div>
+    <div class="grid3">
+      <div class="panel" style="border-color:var(--border)">
+        <h3 style="margin:0 0 4px;font-size:16px">Básico</h3>
+        <div style="color:var(--muted);font-size:12px;margin-bottom:12px">Presença online profissional</div>
+        <div style="font-size:28px;font-weight:800;margin-bottom:12px">R$ 1.500</div>
+        <ul class="clean" style="font-size:13px">
+          <li><span class="ic">✅</span> 5 páginas (Home, serviços, preços, sobre, contato)</li>
+          <li><span class="ic">✅</span> Botão WhatsApp + mapa</li>
+          <li><span class="ic">✅</span> SEO local básico</li>
+          <li><span class="ic">✅</span> Mobile-responsive</li>
+          <li><span class="ic">❌</span> Agenda online</li>
+          <li><span class="ic">❌</span> Blog</li>
+        </ul>
+        <div style="font-size:11px;color:var(--muted2);margin-top:10px">+ R$ 35/mês (domínio + hospedagem)</div>
+      </div>
+      <div class="panel" style="border-color:var(--orange);position:relative">
+        <span class="badge orange" style="position:absolute;top:-10px;right:14px">RECOMENDADO</span>
+        <h3 style="margin:0 0 4px;font-size:16px">Profissional</h3>
+        <div style="color:var(--muted);font-size:12px;margin-bottom:12px">Agenda + captação de leads</div>
+        <div style="font-size:28px;font-weight:800;margin-bottom:12px">R$ 3.200</div>
+        <ul class="clean" style="font-size:13px">
+          <li><span class="ic">✅</span> Tudo do plano Básico</li>
+          <li><span class="ic">✅</span> <strong>Agendamento online</strong> (banho/tosa/creche)</li>
+          <li><span class="ic">✅</span> Galeria integrada c/ Instagram</li>
+          <li><span class="ic">✅</span> Seção de avaliações</li>
+          <li><span class="ic">✅</span> SEO local avançado + Google Business</li>
+          <li><span class="ic">✅</span> Analytics + pixel marketing</li>
+        </ul>
+        <div style="font-size:11px;color:var(--muted2);margin-top:10px">+ R$ 50/mês (hospedagem + domínio + manutenção)</div>
+      </div>
+      <div class="panel" style="border-color:var(--purple)">
+        <h3 style="margin:0 0 4px;font-size:16px">Premium</h3>
+        <div style="color:var(--muted);font-size:12px;margin-bottom:12px">Loja online + ecossistema</div>
+        <div style="font-size:28px;font-weight:800;margin-bottom:12px">R$ 5.800</div>
+        <ul class="clean" style="font-size:13px">
+          <li><span class="ic">✅</span> Tudo do Profissional</li>
+          <li><span class="ic">✅</span> <strong>E-commerce</strong> (vender ração/accessórios online)</li>
+          <li><span class="ic">✅</span> Pagamento online (PIX/cartão)</li>
+          <li><span class="ic">✅</span> Blog + área de depoimentos</li>
+          <li><span class="ic">✅</span> PWA instalável como app</li>
+          <li><span class="ic">✅</span> Painel administrativo</li>
+        </ul>
+        <div style="font-size:11px;color:var(--muted2);margin-top:10px">+ R$ 90/mês (hospedagem + manutenção + e-mail pro)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI -->
+  <section id="s-roi">
+    <div class="section-head">
+      <div class="eyebrow">Retorno</div>
+      <h2>Por que o site se paga</h2>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h3 style="margin:0 0 12px;font-size:16px">📈 Projeção conservadora</h3>
+        <table>
+          <tr><td>Clientes novos/mês via site</td><td style="text-align:right">8</td></tr>
+          <tr><td>Ticket médio (banho + creche)</td><td style="text-align:right">R$ 130</td></tr>
+          <tr><td>Receita extra/mês</td><td style="text-align:right;color:var(--green);font-weight:700">R$ 1.040</td></tr>
+          <tr><td>Receita extra/ano</td><td style="text-align:right;color:var(--green);font-weight:700">R$ 12.480</td></tr>
+          <tr><td>Investimento (Profissional)</td><td style="text-align:right">R$ 3.200</td></tr>
+          <tr><td><strong>ROI no 1º ano</strong></td><td style="text-align:right;color:var(--green);font-weight:800">+ 290%</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 12px;font-size:16px">💡 Razões adicionais</h3>
+        <ul class="clean">
+          <li><span class="ic">🔍</span> <strong>Google</strong>: 72% dos donos de pet pesquisam online antes de escolher</li>
+          <li><span class="ic">⏰</span> <strong>Agenda online</strong> reduz ligações e no-shows</li>
+          <li><span class="ic">🎯</span> <strong>SEO local</strong> captura buscas "creche canina perto de mim"</li>
+          <li><span class="ic">📸</span> <strong>Instagram</strong> + site = ciclo de conversão completa</li>
+          <li><span class="ic">⭐</span> <strong>Prova social</strong>: avaliações no site aumentam conversão em 58%</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRÓXIMOS PASSOS -->
+  <section id="s-next">
+    <div class="section-head">
+      <div class="eyebrow">Execução</div>
+      <h2>Próximos passos</h2>
+    </div>
+    <div class="panel">
+      <h3 style="margin:0 0 14px;font-size:16px">🗺️ Cronograma (plano Profissional)</h3>
+      <table>
+        <thead><tr><th>Semana</th><th>Etapa</th><th>Entrega</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Briefing + aprovação do layout</td><td>Wireframe + paleta</td></tr>
+          <tr><td>2</td><td>Desenvolvimento das páginas</td><td>Site em staging</td></tr>
+          <tr><td>3</td><td>Sistema de agendamento + WhatsApp</td><td>Agenda funcional</td></tr>
+          <tr><td>4</td><td>SEO + testes + publicação</td><td><span class="badge green">Site no ar</span></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:14px;font-size:13px;color:var(--muted)">
+        ⚡ Em 4 semanas o site está no ar. Manutenção mensal opcional inclui atualização de preços, fotos e conteúdo.
+      </p>
+    </div>
+  </section>
+
+  <div style="text-align:center;padding:40px 0 10px;color:var(--muted2);font-size:13px">
+    Proposta gerada para <strong style="color:var(--text)">Três Peludos — Banho e Tosa Ltda</strong> ·
+    Av. Wenceslau Escobar 3229 · Porto Alegre/RS
+  </div>
+
+</div>
+
+</body>
+</html>
